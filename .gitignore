@@ -1,0 +1,6 @@
+node_modules/
+out/
+build/
+public/timing.json
+public/sfx/
+public/music.wav
