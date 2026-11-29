@@ -4,7 +4,7 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import type {SceneSpec, VideoSpec} from './types';
-import {sampleActor} from './anim';
+import {sampleActor, actionBlend} from './anim';
 import {makeCamera} from './camera';
 import {Character} from './Character';
 import {PropRenderer} from './props';
@@ -50,6 +50,7 @@ export const Scene3D: React.FC<{
         const spec = video.characters[a.who];
         if (!spec) return null;
         const st = sampleActor(a, p);
+        const bl = actionBlend(a, p, durationInFrames / fps);
         return (
           <Character
             key={`${a.who}-${i}`}
@@ -58,6 +59,8 @@ export const Scene3D: React.FC<{
             pos={st.pos}
             rotY={st.rotY}
             action={st.action}
+            prevAction={bl.prev}
+            blend={bl.k}
             expression={st.expression}
             speak={a.speak}
             time={t + i * 0.37}

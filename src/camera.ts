@@ -76,6 +76,10 @@ export function makeCamera(spec: CameraSpec | undefined, actors: ActorSpec[]) {
       const sh = shake * 0.03;
       pos = [pos[0] + Math.sin(t * 9.1) * sh, pos[1] + Math.sin(t * 7.3 + 1) * sh, pos[2] + Math.sin(t * 5.7 + 2) * sh];
     }
-    return {pos, look, roll: lerp(a.roll, b.roll, q), fov: lerp(a.fov, b.fov, q)};
+    const tt = frame / 30;
+    const sw = 0.012;
+    pos = [pos[0] + Math.sin(tt * 0.9) * sw, pos[1] + Math.sin(tt * 1.3 + 1) * sw * 0.7, pos[2] + Math.sin(tt * 0.7 + 2) * sw];
+    look = [look[0] + Math.sin(tt * 1.1 + 0.5) * sw * 0.6, look[1] + Math.sin(tt * 0.8) * sw * 0.4, look[2]];
+    return {pos, look, roll: lerp(a.roll, b.roll, q) + Math.sin(tt * 0.6) * 0.25, fov: lerp(a.fov, b.fov, q)};
   };
 }

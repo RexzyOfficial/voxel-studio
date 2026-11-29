@@ -6,7 +6,7 @@ export type Expression =
 
 export type Action =
   | 'idle' | 'walk' | 'run' | 'wave' | 'point' | 'hold' | 'talk' | 'scared'
-  | 'write' | 'jump' | 'knock' | 'sit_idle' | 'sit_talk' | 'sit_write' | 'sit_hold';
+  | 'write' | 'jump' | 'knock' | 'sad' | 'cry' | 'sit_idle' | 'sit_talk' | 'sit_write' | 'sit_hold';
 
 export interface CharacterSpec {
   skin: string;

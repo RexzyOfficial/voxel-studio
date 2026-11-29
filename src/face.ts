@@ -33,7 +33,7 @@ function eyeAt(ctx: CanvasRenderingContext2D, cx: number, cy: number, kind: stri
   ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx - 3, cy - 8 * big, 3.2, 0, Math.PI * 2); ctx.fill();
 }
 
-function drawFace(ctx: CanvasRenderingContext2D, spec: CharacterSpec, expr: Expression, mouthOpen: boolean) {
+function drawFace(ctx: CanvasRenderingContext2D, spec: CharacterSpec, expr: Expression, mouthOpen: boolean, blink = false) {
   const S = 256;
   const age = spec.face?.age ?? 'kid';
   ctx.fillStyle = spec.skin; ctx.fillRect(0, 0, S, S);
@@ -55,8 +55,9 @@ function drawFace(ctx: CanvasRenderingContext2D, spec: CharacterSpec, expr: Expr
 
   // eyes
   const kind = spec.face?.eyes ?? (age === 'old' ? 'rect' : 'oval');
-  eyeAt(ctx, S / 2 - ex, ey, kind, expr);
-  eyeAt(ctx, S / 2 + ex, ey, kind, expr);
+  const eyeExpr: Expression = blink && !['scared', 'closed_smile', 'laugh', 'smug'].includes(expr) ? 'smug' : expr;
+  eyeAt(ctx, S / 2 - ex, ey, kind, eyeExpr);
+  eyeAt(ctx, S / 2 + ex, ey, kind, eyeExpr);
 
   // age details
   if (age === 'old') {
@@ -104,14 +105,14 @@ function drawFace(ctx: CanvasRenderingContext2D, spec: CharacterSpec, expr: Expr
   }
 }
 
-export function faceTexture(name: string, spec: CharacterSpec, expr: Expression, mouthOpen: boolean): THREE.CanvasTexture {
-  const key = `${name}|${expr}|${mouthOpen ? 1 : 0}|${JSON.stringify(spec.face ?? {})}|${spec.skin}|${(spec.accessories ?? []).join(',')}`;
+export function faceTexture(name: string, spec: CharacterSpec, expr: Expression, mouthOpen: boolean, blink = false): THREE.CanvasTexture {
+  const key = `${name}|${expr}|${mouthOpen ? 1 : 0}|${blink ? 1 : 0}|${JSON.stringify(spec.face ?? {})}|${spec.skin}|${(spec.accessories ?? []).join(',')}`;
   const hit = cache.get(key);
   if (hit) return hit;
   const canvas = document.createElement('canvas');
   canvas.width = 256; canvas.height = 256;
   const ctx = canvas.getContext('2d')!;
-  drawFace(ctx, spec, expr, mouthOpen);
+  drawFace(ctx, spec, expr, mouthOpen, blink);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;

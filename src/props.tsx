@@ -290,7 +290,7 @@ const Mirror: React.FC<PropSpec> = ({color = '#5A3A24', color2 = '#BDE7F3', size
       <MB p={[0.1, cy + 0.2, 0.066]} s={[0.08, h * 0.8, 0.004]} c="#FFFFFF" o={0.22} rz={0.45} />
       {items}
       <B p={[0, 0.06, 0.12]} s={[w + 0.4, 0.12, 0.3]} c={color} />
-      {glow && <pointLight color="#A8E8FF" intensity={count >= 4 ? 0.9 : 0.7} distance={7} position={[0, cy, 0.8]} />}
+      {glow && <pointLight color="#A8E8FF" intensity={count >= 4 ? 1.0 : 0.5} distance={12} position={[0, cy + 0.3, 2.6]} />}
     </group>
   );
 };
