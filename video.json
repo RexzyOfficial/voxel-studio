@@ -21,41 +21,58 @@
   "raka": {
    "skin": "#D69A6A",
    "hair": "spiky",
-   "hairColor": "#14142B",
+   "hairColor": "#1C1C3A",
    "shirt": "#E0A010",
    "pants": "#1E2A55",
-   "shoes": "#202040",
+   "shoes": "#2A2A48",
    "face": {
     "eyes": "oval",
     "age": "kid",
     "blush": true
+   },
+   "outfit": {
+    "sleeves": "short",
+    "shorts": true,
+    "socks": "#F2F0E6",
+    "pattern": "emblem",
+    "patternColor": "#FFF6D8"
    }
   },
   "bayangan": {
    "skin": "#8E7B9E",
    "hair": "spiky",
-   "hairColor": "#07070E",
-   "shirt": "#6A4F8A",
-   "pants": "#14142B",
+   "hairColor": "#14101E",
+   "shirt": "#5B4380",
+   "pants": "#1A1A30",
    "shoes": "#101020",
    "face": {
     "eyes": "oval",
     "age": "kid",
     "blush": false
+   },
+   "outfit": {
+    "sleeves": "long",
+    "hood": true,
+    "pocket": true
    }
   },
   "ibu": {
    "skin": "#C98A5B",
    "hair": "bun",
-   "hairColor": "#14142B",
+   "hairColor": "#1C1C3A",
    "shirt": "#3E9A4A",
    "pants": "#6A3A2E",
-   "shoes": "#202040",
+   "shoes": "#2A2A48",
    "scale": 1.12,
    "face": {
     "eyes": "oval",
     "age": "adult",
     "blush": true
+   },
+   "outfit": {
+    "sleeves": "long",
+    "cardigan": "#F2E6C8",
+    "belt": "#5A3A24"
    }
   }
  },

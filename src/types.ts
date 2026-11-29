@@ -22,8 +22,19 @@ export interface CharacterSpec {
     age?: 'kid' | 'adult' | 'old';
     blush?: boolean;
   };
-  accessories?: Array<'hairclip' | 'glasses' | 'backpack' | 'ear_tufts' | 'beard'>;
+  accessories?: Array<'hairclip' | 'glasses' | 'backpack' | 'ear_tufts' | 'beard' | 'headphones'>;
   accessoryColor?: string;
+  outfit?: {
+    sleeves?: 'short' | 'long';
+    shorts?: boolean;
+    socks?: string;
+    hood?: boolean;
+    pocket?: boolean;
+    cardigan?: string; // inner shirt colour -> open front jacket
+    pattern?: 'stripes' | 'emblem' | 'none';
+    patternColor?: string;
+    belt?: string;
+  };
 }
 
 export interface TrackKey {
