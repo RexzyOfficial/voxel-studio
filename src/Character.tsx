@@ -61,7 +61,7 @@ export const Character: React.FC<{
           </group>
         ))}
         {/* head */}
-        <group position={[0, 0.97, 0]} rotation={[P.headX, P.headY, 0]}>
+        <group position={[0, 1.0, 0]} scale={1.22} rotation={[P.headX, P.headY, 0]}>
           <mesh castShadow receiveShadow material={headMats}>
             <boxGeometry args={[0.52, 0.5, 0.5]} />
           </mesh>
@@ -81,6 +81,7 @@ export const Character: React.FC<{
               <B p={[0, 0.43, 0]} s={[0.08, 0.2, 0.08]} c={hair} />
               <B p={[0.14, 0.4, 0]} s={[0.08, 0.16, 0.08]} c={hair} />
               <B p={[0, 0.06, -0.24]} s={[0.54, 0.34, 0.06]} c={hair} />
+              <B p={[-0.1, 0.22, 0.26]} s={[0.3, 0.1, 0.06]} c={hair} />
             </>
           )}
           {hs === 'cap' && (

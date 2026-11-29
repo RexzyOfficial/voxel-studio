@@ -6,7 +6,7 @@ export type Expression =
 
 export type Action =
   | 'idle' | 'walk' | 'run' | 'wave' | 'point' | 'hold' | 'talk' | 'scared'
-  | 'write' | 'jump' | 'sit_idle' | 'sit_talk' | 'sit_write' | 'sit_hold';
+  | 'write' | 'jump' | 'knock' | 'sit_idle' | 'sit_talk' | 'sit_write' | 'sit_hold';
 
 export interface CharacterSpec {
   skin: string;
@@ -58,6 +58,7 @@ export interface PropSpec {
   lines?: string[];
   boxes?: Array<{pos: Vec3; size: Vec3; color: string}>;
   seed?: number;
+  count?: number;
 }
 
 export interface CamPose {
@@ -94,7 +95,7 @@ export interface SfxCue {
 export interface SceneSpec {
   id: string;
   narration: string;
-  set: {type: 'room' | 'outdoor' | 'road' | 'classroom' | 'void'; wall?: string; floor?: string; river?: boolean; clouds?: number; ground?: string; walls?: Array<'back' | 'left' | 'right'>};
+  set: {type: 'room' | 'outdoor' | 'road' | 'classroom' | 'void'; wall?: string; floor?: string; river?: boolean; clouds?: number; ground?: string; walls?: Array<'back' | 'left' | 'right'>; halfWidth?: number};
   time?: TimePreset;
   props?: PropSpec[];
   actors?: ActorSpec[];

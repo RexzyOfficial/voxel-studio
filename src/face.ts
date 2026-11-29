@@ -43,7 +43,7 @@ function drawFace(ctx: CanvasRenderingContext2D, spec: CharacterSpec, expr: Expr
   ctx.lineCap = 'round'; ctx.lineWidth = age === 'old' ? 11 : 7;
   ctx.strokeStyle = age === 'old' ? '#F1EDD8' : INK;
   const browY = expr === 'surprised' ? 70 : expr === 'scared' ? 72 : 84;
-  const tilt = expr === 'angry' ? 14 : expr === 'sad' ? -14 : 0;
+  const tilt = expr === 'angry' ? -14 : expr === 'sad' ? 14 : 0;
   if (age !== 'kid' || expr === 'angry' || expr === 'sad' || expr === 'surprised' || expr === 'scared' || expr === 'smug') {
     ctx.beginPath(); ctx.moveTo(S / 2 - ex - 22, browY + tilt); ctx.lineTo(S / 2 - ex + 22, browY - tilt); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(S / 2 + ex - 22, browY - tilt); ctx.lineTo(S / 2 + ex + 22, browY + tilt); ctx.stroke();

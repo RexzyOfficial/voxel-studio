@@ -61,10 +61,10 @@ const Ground: React.FC<{color: string; color2: string; seed?: number; size?: num
   );
 };
 
-const Room: React.FC<{wall: string; floor: string; walls: Array<'back' | 'left' | 'right'>; light?: boolean}> = ({wall, floor, walls, light}) => {
+const Room: React.FC<{wall: string; floor: string; walls: Array<'back' | 'left' | 'right'>; light?: boolean; hw?: number}> = ({wall, floor, walls, light, hw}) => {
   const tex = React.useMemo(() => plankTexture(floor, '#' + new THREE.Color(floor).multiplyScalar(0.9).getHexString(), [4, 5]), [floor]);
   const low = '#' + new THREE.Color(wall).multiplyScalar(light ? 0.85 : 0.72).getHexString();
-  const W = 9, H = 3.2, Z0 = -3.5, Z1 = 7;
+  const W = (hw ?? 4.2) + 1, H = 3.2, Z0 = -3.5, Z1 = 6;
   return (
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, (Z0 + Z1) / 2]} receiveShadow>
@@ -113,7 +113,7 @@ export const SetRenderer: React.FC<{scene: SceneSpec}> = ({scene}) => {
   switch (s.type) {
     case 'room':
     case 'classroom':
-      return <Room wall={s.wall ?? (s.type === 'classroom' ? '#E4D5AE' : PAL.wallWarm)} floor={s.floor ?? PAL.floorWood} walls={s.walls ?? ['back', 'left', 'right']} light={s.type === 'classroom'} />;
+      return <Room wall={s.wall ?? (s.type === 'classroom' ? '#E4D5AE' : PAL.wallWarm)} floor={s.floor ?? PAL.floorWood} walls={s.walls ?? ['back', 'left', 'right']} light={s.type === 'classroom'} hw={s.halfWidth} />;
     case 'road':
       return (
         <>

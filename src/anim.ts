@@ -101,6 +101,7 @@ export function poseFor(action: Action, t: number): Pose {
     case 'talk': P.armR = -0.6 + Math.sin(t * 5) * 0.35; P.armL = -0.2 + Math.sin(t * 4 + 1) * 0.2; P.headY = Math.sin(t * 3) * 0.08; P.bodyY = Math.sin(t * 6) * 0.01; break;
     case 'scared': P.shakeX = Math.sin(t * 45) * 0.012; P.armL = -1.2; P.armR = -1.2; P.lean = -0.15; P.headX = -0.1; break;
     case 'write': P.armR = -1.2 + Math.sin(t * 10) * 0.08; P.armL = -0.9; P.headX = 0.3; break;
+    case 'knock': P.armR = -1.45 + Math.sin(t * 13) * 0.32; P.armL = -1.45 - Math.sin(t * 13) * 0.32; P.headX = 0.05; P.shakeX = Math.sin(t * 13) * 0.006; break;
     case 'jump': P.bodyY = Math.abs(Math.sin(t * 6)) * 0.35; P.armL = -2.6; P.armR = -2.6; P.legL = 0.2; P.legR = -0.2; break;
     default: // idle
       P.armL = Math.sin(t * 1.6) * 0.06; P.armR = -Math.sin(t * 1.6) * 0.06;
